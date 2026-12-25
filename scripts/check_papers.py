@@ -6,7 +6,7 @@
 """
 import argparse, difflib, html, json, pathlib, re, sys, time
 import urllib.error, urllib.parse, urllib.request
-import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIELDS = ["key", "title", "authors", "year", "venue", "type", "doi", "arxiv", "url",
@@ -52,17 +52,16 @@ def doi_record(doi):
     return t, parts[0][0]
 
 
-def arxiv_records(ids):
-    out = {}
-    for i in range(0, len(ids), 40):
-        q = urllib.parse.urlencode({"id_list": ",".join(ids[i:i + 40]), "max_results": 40})
-        root = ET.fromstring(get("https://export.arxiv.org/api/query?" + q))
-        a = "{http://www.w3.org/2005/Atom}"
-        for e in root.iter(a + "entry"):
-            pid = re.sub(r"v\d+$", "", e.findtext(a + "id", "").split("/abs/")[-1])
-            out[pid] = (" ".join(e.findtext(a + "title", "").split()), int(e.findtext(a + "published", "0")[:4]))
-        time.sleep(4)
-    return out
+def try_doi(doi):
+    try:
+        return doi_record(doi)
+    except Exception as e:
+        return e
+
+
+def arxiv_doi(pid):
+    # Tra qua DataCite thay vì API arXiv, vốn giới hạn tần suất rất chặt
+    return "10.48550/arXiv." + re.sub(r"v\d+$", "", pid)
 
 
 def main():
@@ -93,21 +92,24 @@ def main():
                 seen.setdefault(k, tag)
     checked = 0
     if args.online:
-        ax = [p["arxiv"] for _, p in papers if p.get("arxiv")]
-        recs = arxiv_records(ax) if ax else {}
+        dois = sorted({p["doi"] for _, p in papers if p.get("doi")}
+                      | {arxiv_doi(p["arxiv"]) for _, p in papers if p.get("arxiv")})
+        with ThreadPoolExecutor(4) as ex:
+            doi_recs = dict(zip(dois, ex.map(try_doi, dois)))
         for tag, p in papers:
             found = []
             if p.get("arxiv"):
-                if p["arxiv"] in recs:
-                    found.append(("arXiv", recs[p["arxiv"]]))
+                rec = doi_recs[arxiv_doi(p["arxiv"])]
+                if isinstance(rec, Exception):
+                    errors.append(f"{tag}: arXiv {p['arxiv']} lỗi: {rec}")
                 else:
-                    errors.append(f"{tag}: không có arXiv {p['arxiv']}")
+                    found.append(("arXiv", rec))
             if p.get("doi"):
-                try:
-                    found.append(("DOI", doi_record(p["doi"])))
-                except Exception as e:
-                    errors.append(f"{tag}: DOI {p['doi']} lỗi: {e}")
-                time.sleep(0.2)
+                rec = doi_recs[p["doi"]]
+                if isinstance(rec, Exception):
+                    errors.append(f"{tag}: DOI {p['doi']} lỗi: {rec}")
+                else:
+                    found.append(("DOI", rec))
             if not (p.get("doi") or p.get("arxiv")):
                 notes.append(f"{tag}: chỉ có URL, cần kiểm tay: {p['url']}")
             checked += bool(found)
