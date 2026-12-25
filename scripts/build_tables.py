@@ -18,6 +18,9 @@ def link(p):
 
 rows, total, unique = [], collections.Counter(), set()
 for d in sorted((ROOT / "topics").glob("[0-9]*")):
+    if not all((d / f).exists() for f in ("papers.json", "README.md")):
+        print("bỏ qua, chưa đủ file:", d.name)
+        continue
     ps = json.loads((d / "papers.json").read_text(encoding="utf-8"))
     title = (d / "README.md").read_text(encoding="utf-8")
     title = next(l[2:] for l in title.splitlines() if l.startswith("# "))

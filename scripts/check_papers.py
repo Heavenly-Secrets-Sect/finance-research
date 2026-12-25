@@ -9,6 +9,7 @@ import urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+CACHE = ROOT / ".cache"
 FIELDS = ["key", "title", "authors", "year", "venue", "type", "doi", "arxiv", "url",
           "subtopic", "method", "data", "finding", "limitation", "read_level"]
 TYPES = {"journal", "conference"}
@@ -62,6 +63,36 @@ def try_doi(doi):
         return e
 
 
+def lookup(dois):
+    """Tra cache, rồi Crossref theo lô, phần còn lại mới hỏi doi.org. Chỉ cache khi tra được."""
+    CACHE.mkdir(exist_ok=True)
+    path = {d: CACHE / (urllib.parse.quote(d.lower(), safe="") + ".json") for d in dois}
+    out = {d: tuple(json.loads(p.read_text(encoding="utf-8"))) for d, p in path.items() if p.exists()}
+    todo = [d for d in dois if d not in out and "," not in d and not d.startswith("10.48550/")]
+    fresh = {}
+    for i in range(0, len(todo), 25):
+        batch = {d.lower(): d for d in todo[i:i + 25]}
+        q = urllib.parse.urlencode({"filter": ",".join("doi:" + d for d in batch), "rows": 50,
+                                    "select": "DOI,title,issued,type,container-title"})
+        try:
+            items = json.loads(get("https://api.crossref.org/works?" + q))["message"]["items"]
+        except Exception as e:
+            print("NOTE  Crossref lỗi, chuyển sang doi.org:", e)
+            continue
+        for m in items:
+            parts = (m.get("issued") or {}).get("date-parts") or [[None]]
+            if m["DOI"].lower() in batch:
+                fresh[batch[m["DOI"].lower()]] = ((m.get("title") or [""])[0], parts[0][0], m.get("type"),
+                                                  (m.get("container-title") or [None])[0])
+    rest = [d for d in dois if d not in out and d not in fresh]
+    with ThreadPoolExecutor(2) as ex:
+        fresh.update(zip(rest, ex.map(try_doi, rest)))
+    for d, rec in fresh.items():
+        if not isinstance(rec, Exception):
+            path[d].write_text(json.dumps(rec, ensure_ascii=False), encoding="utf-8")
+    return out | fresh
+
+
 def arxiv_doi(pid):
     # Tra qua DataCite thay vì API arXiv, vốn giới hạn tần suất rất chặt
     return "10.48550/arXiv." + re.sub(r"v\d+$", "", pid)
@@ -99,8 +130,7 @@ def main():
     if args.online:
         dois = sorted({p["doi"] for _, p in papers if p.get("doi")}
                       | {arxiv_doi(p["arxiv"]) for _, p in papers if p.get("arxiv")})
-        with ThreadPoolExecutor(4) as ex:
-            doi_recs = dict(zip(dois, ex.map(try_doi, dois)))
+        doi_recs = lookup(dois)
         for tag, p in papers:
             found = []
             if p.get("arxiv"):
