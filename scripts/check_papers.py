@@ -11,7 +11,10 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIELDS = ["key", "title", "authors", "year", "venue", "type", "doi", "arxiv", "url",
           "subtopic", "method", "data", "finding", "limitation", "read_level"]
-TYPES = {"journal", "conference", "preprint", "working-paper"}
+TYPES = {"journal", "conference"}
+# DOI và trang chỉ chứa preprint / working paper, không tính là đã xuất bản
+UNPUBLISHED = re.compile(r"10\.(48550|2139|3386|31219|21203|20944|36227|31235)/|arxiv\.org|ssrn\.com|nber\.org", re.I)
+UNPUBLISHED_TYPES = {"posted-content", "report", "article", "preprint", "dissertation", "dataset"}
 UA = {"User-Agent": "paper-metadata-check/1.0"}
 
 
@@ -49,7 +52,7 @@ def doi_record(doi):
     t = m.get("title") or ""
     t = t[0] if isinstance(t, list) and t else t
     parts = (m.get("issued") or {}).get("date-parts") or [[None]]
-    return t, parts[0][0]
+    return t, parts[0][0], m.get("type"), m.get("container-title")
 
 
 def try_doi(doi):
@@ -84,8 +87,10 @@ def main():
                 errors.append(f"{tag}: năm {p['year']} ngoài phạm vi")
             if p["type"] not in TYPES or p["read_level"] not in {"abstract", "full-text"}:
                 errors.append(f"{tag}: type/read_level sai")
-            if not (p["doi"] or p["arxiv"] or p["url"]):
-                errors.append(f"{tag}: không có định danh")
+            if p["doi"] and UNPUBLISHED.search(p["doi"]):
+                errors.append(f"{tag}: DOI là của preprint/working paper: {p['doi']}")
+            if not p["doi"] and (not p["url"] or UNPUBLISHED.search(p["url"])):
+                errors.append(f"{tag}: không có bằng chứng đã xuất bản")
             for k in {p["key"], norm(p["title"])}:
                 if k in seen and seen[k] != tag:
                     notes.append(f"{tag}: trùng với {seen[k]}")
@@ -110,12 +115,14 @@ def main():
                     errors.append(f"{tag}: DOI {p['doi']} lỗi: {rec}")
                 else:
                     found.append(("DOI", rec))
-            if not (p.get("doi") or p.get("arxiv")):
-                notes.append(f"{tag}: chỉ có URL, cần kiểm tay: {p['url']}")
+            if not p.get("doi"):
+                notes.append(f"{tag}: không có DOI, kiểm tay việc xuất bản: {p['venue']} | {p['url']}")
             checked += bool(found)
-            for src, (title, year) in found:
+            for src, (title, year, kind, venue) in found:
                 if similar(title, p["title"]) < 0.8:
                     errors.append(f"{tag}: tiêu đề lệch {src}: {p['title']!r} | {title!r}")
+                if src == "DOI" and (kind in UNPUBLISHED_TYPES or not venue):
+                    errors.append(f"{tag}: DOI không phải bài tạp chí/hội nghị (type={kind}, venue={venue})")
                 if src == "DOI" and year and abs(year - p["year"]) > 1:
                     errors.append(f"{tag}: năm lệch DOI: {p['year']} | {year}")
     print(f"{len(papers)} paper, đối chiếu online {checked}")

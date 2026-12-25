@@ -35,16 +35,16 @@ for d in sorted((ROOT / "topics").glob("[0-9]*")):
                     f"- **Hạn chế:** {cell(p['limitation'])}", ""]
     (d / "papers.md").write_text("\n".join(out), encoding="utf-8")
     full = sum(p["read_level"] == "full-text" for p in ps)
-    pub = sum(p["type"] in ("journal", "conference") for p in ps)
-    rows.append(f"| [{title}](../topics/{d.name}/papers.md) | " + " | ".join(str(count[y]) for y in reversed(YEARS)) + f" | {len(ps)} | {pub} | {full} |")
+    pub = sum(p["type"] == "journal" for p in ps)
+    rows.append(f"| [{title}](../topics/{d.name}/papers.md) | " + " | ".join(str(count[y]) for y in reversed(YEARS)) + f" | {len(ps)} | {pub} | {len(ps) - pub} | {full} |")
     total.update(count)
     total["pub"] += pub
     total["full"] += full
     total["all"] += len(ps)
     unique |= {" ".join(p["title"].lower().split()) for p in ps}
 doc = ["# Thống kê paper", "", "Sinh bằng `scripts/build_tables.py`. Không sửa tay.", "",
-       "| Chủ đề | 2023 | 2024 | 2025 | 2026 | Tổng | Đã xuất bản | Đọc full text |", "|---|" + "---:|" * 7, *rows,
-       "| **Tổng** | " + " | ".join(str(total[y]) for y in reversed(YEARS)) + f" | {total['all']} | {total['pub']} | {total['full']} |", "",
-       f"Số paper khác nhau theo tiêu đề: {len(unique)}. \"Đã xuất bản\" là tạp chí hoặc hội nghị; còn lại là preprint và working paper.", ""]
+       "| Chủ đề | 2023 | 2024 | 2025 | 2026 | Tổng | Tạp chí | Hội nghị | Đọc full text |", "|---|" + "---:|" * 8, *rows,
+       "| **Tổng** | " + " | ".join(str(total[y]) for y in reversed(YEARS)) + f" | {total['all']} | {total['pub']} | {total['all'] - total['pub']} | {total['full']} |", "",
+       f"Số paper khác nhau theo tiêu đề: {len(unique)}. Danh mục chỉ gồm paper đã đăng ở tạp chí hoặc kỷ yếu hội nghị.", ""]
 (ROOT / "docs" / "thong-ke-paper.md").write_text("\n".join(doc), encoding="utf-8")
 print("\n".join(doc[4:]))
