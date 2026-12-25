@@ -67,7 +67,7 @@ Sinh từ `papers.json` bằng `scripts/build_tables.py`. Không sửa tay.
 - **Kết quả:** Cách kiểm tra phân biệt và tìm LDA khác nhau nhiều giữa các tổ chức; thanh tra giám sát là động lực chính.
 - **Hạn chế:** Định tính, bối cảnh luật Mỹ.
 
-### [Statistical Guarantees in the Search for Less Discriminatory Algorithms](https://openreview.net/forum?id=n8FKO0DIl8)
+### [Statistical Guarantees in the Search for Less Discriminatory Algorithms](https://iclr.cc/virtual/2026/poster/10007506)
 
 `hays-2026-lda-stopping` · Hays et al. · *ICLR 2026* · conference · Fairness và LDA · đã đọc: full-text
 
@@ -130,7 +130,7 @@ Sinh từ `papers.json` bằng `scripts/build_tables.py`. Không sửa tay.
 - **Kết quả:** Cách làm ngây thơ không bảo đảm fairness; thuật toán đề xuất gần bằng tác tử biết hết nhãn.
 - **Hạn chế:** Tác giả nêu: giả định động lực nhóm dừng và cần overlap giữa hồ sơ được duyệt và bị từ chối; chưa có bản offline.
 
-### [Performative Prediction with Selective Labels](https://openreview.net/forum?id=4KuDZUSGv3)
+### [Performative Prediction with Selective Labels](https://neurips.cc/virtual/2026/poster/155604)
 
 `valdrighi-2026-performative` · Valdrighi et al. · *NeurIPS 2026* · conference · Reject inference và selective labels · đã đọc: abstract
 
@@ -157,7 +157,7 @@ Sinh từ `papers.json` bằng `scripts/build_tables.py`. Không sửa tay.
 - **Kết quả:** Mô hình đề xuất tốt hơn survival cổ điển, cây thích ứng drift và gradient boosting về cả discrimination lẫn calibration.
 - **Hạn chế:** Drift là mô phỏng; abstract không nhắc tới tabular foundation model.
 
-### [Beyond IID: How General Are Tabular Foundation Models, Really?](https://openreview.net/forum?id=Mk0ohjszwO)
+### [Beyond IID: How General Are Tabular Foundation Models, Really?](https://neurips.cc/virtual/2026/poster/139490)
 
 `purucker-2026-beyondarena` · Purucker et al. · *NeurIPS 2026 (Evaluations and Datasets Track)* · conference · Tabular foundation model và drift · đã đọc: full-text
 

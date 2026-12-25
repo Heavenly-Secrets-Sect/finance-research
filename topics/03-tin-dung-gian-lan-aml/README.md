@@ -145,6 +145,6 @@ LDA là mô hình đạt cùng mục tiêu kinh doanh nhưng ít gây chênh l�
 
 - `read_level: full-text` nghĩa là đã đọc các phần chính (phương pháp, thực nghiệm, hạn chế) trên bản mở, thường là bản arXiv. Bản xuất bản có thể khác nhỏ. Không phải mọi phụ lục đều đã đọc.
 - Phần lớn paper còn lại mới đọc abstract. Cột `limitation` khi đó ghi rõ "abstract không đề cập", không phải "paper không làm".
-- Năm paper không có DOI; việc xuất bản được kiểm qua trang PMLR hoặc quyết định nhận trên OpenReview.
+- Năm paper không có DOI; việc xuất bản được kiểm qua trang PMLR hoặc trang poster chính thức của ICLR/NeurIPS.
 - `hurlin-2026-fairness-scoring` lên online 11/2024 và vào số 01/2026; danh mục ghi năm theo số.
 - Federated learning cho chấm điểm tín dụng và dữ liệu thay thế được phủ mỏng, do ít paper tìm được ở venue tốt.
