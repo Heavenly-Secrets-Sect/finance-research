@@ -97,7 +97,7 @@ Các gap xếp theo mức ưu tiên cho nhóm cao học CS, dùng dữ liệu c�
   - "censored returns price limits effect on cross-sectional dispersion herding test ... Taiwan China Vietnam CSAD robustness exclude limit-hit stocks"
   - "herding asymmetry emerging markets daily price limits impact of recent financial crisis Vietnam"
   - "hiệu ứng bầy đàn CSAD biên độ dao động giá trần sàn Việt Nam HOSE HNX UPCoM sai lệch đo lường"
-- **Công trình gần nhất**: Dang và Lin (2016, *International Review of Financial Analysis*, vol. 48) nghiên cứu herding trên HOSE. Theo mô tả tìm được, bài **có xét biên độ giá ngày** khi so herding lúc tăng và lúc giảm. **Chưa mở được toàn văn** để biết họ có hiệu chỉnh lợi suất bị chặn hay không. Luận văn Bui (2018, Nottingham) dùng biên độ như một yếu tố ảnh hưởng. Vì vậy gap chỉ còn là: mô phỏng và hiệu chỉnh phần sai lệch cơ học. Không được nói "chưa ai xét biên độ".
+- **Công trình gần nhất**: Dang và Lin (2016, *International Review of Financial Analysis*, vol. 48) nghiên cứu herding trên HOSE. Theo [abstract](https://econpapers.repec.org/RePEc:eee:finana:v:48:y:2016:i:c:p:247-260), bài **có xét biên độ giá ngày** khi so herding lúc tăng và lúc giảm, đồng thời tách herding có chủ ý khỏi herding do yếu tố cơ bản. **Chưa mở được toàn văn** để biết họ có hiệu chỉnh lợi suất bị chặn hay không. Luận văn Bui (2018, Nottingham) dùng biên độ như một yếu tố ảnh hưởng. Vì vậy gap chỉ còn là: mô phỏng và hiệu chỉnh phần sai lệch cơ học. Không được nói "chưa ai xét biên độ".
 - **Thực nghiệm đề xuất**:
   - *Câu hỏi*: Nếu không có herding, riêng biên độ có tạo ra hệ số γ₂ âm và có ý nghĩa không?
   - *Thiết kế*: (1) mô phỏng lợi suất theo mô hình nhân tố không có herding, chặn ở ±7/±10/±15%, dồn phần dư sang phiên sau; (2) đo tỷ lệ báo động giả; (3) ước lượng lại trên dữ liệu thật khi bỏ mã chạm biên độ, dùng lợi suất nhiều ngày, hoặc censored model.
@@ -167,7 +167,7 @@ Các gap xếp theo mức ưu tiên cho nhóm cao học CS, dùng dữ liệu c�
   - "tin tức tài chính CafeF mô hình ngôn ngữ lớn dự báo lợi suất cổ phiếu Việt Nam cảm xúc tin tức nghiên cứu 2026"
 - **Công trình gần nhất**:
   - Một bài trên Tạp chí Công Thương dùng PhoBERT, tin CafeF và Sentiment-GARCH cho cổ phiếu HOSE 2019–2026. Mới xem mô tả, chưa đọc toàn văn.
-  - Bài KSE 2025 (DOI 10.1109/kse68178.2025.11309645) về LLM và sụp giá danh mục ở Việt Nam. **Chưa đọc được abstract**; đây là phản chứng tiềm tàng.
+  - `nguyen-2025-tprr-crash` (KSE 2025): LLM dự báo sụp giá **danh mục** từ tin tiếng Việt, AUROC 0,781 so với 0,738. Đây không phải dự báo cấp cổ phiếu, giai đoạn chỉ hơn ba tháng, và abstract không đề cập kiểm tra trí nhớ của LLM. Vì vậy gap còn, nhưng không được nói "chưa ai dùng LLM với tin tiếng Việt để dự báo giá".
   - Ngoài Việt Nam: arXiv 2309.17322 (preprint) dùng cách ẩn tên công ty để đo look-ahead bias.
 - **Thực nghiệm đề xuất**:
   - *Câu hỏi*: Sau khi chặn rò rỉ, tín hiệu tin có thêm rank IC so với chỉ dùng giá không, và phần đó có nằm ở phiên chạm biên độ không?
@@ -176,7 +176,7 @@ Các gap xếp theo mức ưu tiên cho nhóm cao học CS, dùng dữ liệu c�
   - *Metric*: rank IC ngoài mẫu, chênh lệch có/không ẩn tên, lợi nhuận ròng theo khung G6.2.
   - *Bác bỏ*: IC tăng thêm không khác 0 sau block bootstrap.
 - **Khả thi**: trung bình. Tính toán vừa sức Colab/Kaggle. Rào cản là bản quyền và điều khoản thu thập tin; có thể chỉ công bố URL, giờ đăng và nhãn.
-- **Độ tin cậy của gap**: **trung bình**, vì còn hai công trình gần chưa đọc được toàn văn.
+- **Độ tin cậy của gap**: **trung bình**, vì hai công trình gần nhất mới đọc ở mức abstract hoặc mô tả.
 
 ## G6.7. Thanh khoản làm tăng hay giảm rủi ro sụp giá?
 

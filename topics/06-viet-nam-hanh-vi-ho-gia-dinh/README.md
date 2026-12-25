@@ -1,6 +1,6 @@
 # Việt Nam, tài chính hành vi và tài chính hộ gia đình
 
-Cập nhật: 2026-12-25. Danh mục có 40 paper đã xuất bản: 10 (2023), 9 (2024), 10 (2025), 11 (2026). Trong đó 26 paper về Việt Nam và 14 paper quốc tế dùng để đối chiếu.
+Cập nhật: 2026-12-25. Danh mục có 41 paper đã xuất bản: 10 (2023), 9 (2024), 11 (2025), 11 (2026). Trong đó 27 paper về Việt Nam và 14 paper quốc tế dùng để đối chiếu.
 
 Dữ liệu gốc ở [papers.json](papers.json), khoảng trống ở [gaps.md](gaps.md). Mã trong dấu `...` là `key` của paper.
 
@@ -45,6 +45,7 @@ Ba mốc cần đánh dấu khi chia dữ liệu: **5/5/2025** (KRX), **21/9/202
 | `nguyen-2025-vn100-dl` | 59 mã VN-100 | Tổng lợi suất 52,459% | Không tính chi phí; loại 41 mã |
 | `nguyen-2026-vn100-rf` | VN-100 | RF-MVF tốt nhất | Mới đọc abstract |
 | `phong-2026-sentiment-vnindex` | VN-Index và tin | AUC tối đa 0,62 | 10-fold trên chuỗi thời gian |
+| `nguyen-2025-tprr-crash` | Tin tài chính, 1/1–7/4/2025 | AUROC 0,781 | Chỉ hơn ba tháng; mới đọc abstract |
 | `tran-2026-crash-ml` | 553 công ty | Decision tree tốt ở ngắn hạn | Mới đọc abstract |
 
 Không nên so trực tiếp các con số này. Mục tiêu dự báo, mẫu và cách chia dữ liệu đều khác nhau.
@@ -149,7 +150,7 @@ Phần lớn điểm dưới đây dựa trên một đến ba paper trong danh 
 
 ## Giới hạn của khảo sát
 
-- 30 trên 40 paper mới đọc ở mức abstract. Với các bài ghi `full-text`, trọng tâm là phần dữ liệu, phương pháp, kết quả chính và hạn chế.
+- 31 trên 41 paper mới đọc ở mức abstract. Với các bài ghi `full-text`, trọng tâm là phần dữ liệu, phương pháp, kết quả chính và hạn chế.
 - Một số tạp chí Việt Nam không được chỉ mục tốt nên có thể còn sót.
 - Phần kỳ vọng nhà đầu tư, hưu trí và ASEAN còn mỏng.
 - `nguyen-2025-finstat2sql` không có DOI. Bằng chứng xuất bản là trang ACL Anthology của kỷ yếu INLG 2025.

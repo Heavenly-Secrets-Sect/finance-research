@@ -103,7 +103,7 @@ Sinh từ `papers.json` bằng `scripts/build_tables.py`. Không sửa tay.
 - **Kết quả:** Nhân tố rủi ro vỡ nợ ngân hàng có phần bù rủi ro dương và bền qua ba kiểm tra.
 - **Hạn chế:** Tác giả nêu mẫu ngắn và không có CDS hay rating ngân hàng; dữ liệu trả phí.
 
-## 2025 (10)
+## 2025 (11)
 
 ### [Stock Price Limit and Its Predictability in the Chinese Stock Market](https://doi.org/10.1002/for.3197)
 
@@ -149,6 +149,15 @@ Sinh từ `papers.json` bằng `scripts/build_tables.py`. Không sửa tay.
 - **Dữ liệu:** ViNumQA, hơn 4.000 bộ câu hỏi–chương trình–đáp án: FinQA dịch sang tiếng Việt và báo cáo doanh nghiệp trong nước 2020–2025.
 - **Kết quả:** Hệ thống tốt nhất đạt Program Accuracy 76,6%; một agent không fine-tune đạt Execution Accuracy 84,0%.
 - **Hạn chế:** Tác giả nêu dữ liệu có phần dịch và do LLM sinh, chỉ phủ báo cáo doanh nghiệp.
+
+### [Predicting Portfolio Price Crashes in the Vietnamese Stock Market Using Large Language Models and Deep Learning Models with Temporal Relational Reasoning](https://doi.org/10.1109/kse68178.2025.11309645)
+
+`nguyen-2025-tprr-crash` · Nguyen et al. · *KSE 2025 (17th International Conference on Knowledge and System Engineering)* · conference · VN: dự báo và ML · đã đọc: abstract
+
+- **Phương pháp:** Temporal Personalized Relational Reasoning: LLM mở rộng quan hệ, deep learning trích thực thể và cảm xúc, PageRank có suy giảm theo thời gian.
+- **Dữ liệu:** Tin tài chính Việt Nam từ 1/1 đến 7/4/2025.
+- **Kết quả:** AUROC 0,781 khi dự báo sụp giá danh mục, so với 0,738 của baseline TRR.
+- **Hạn chế:** Giai đoạn thử chỉ hơn ba tháng. Abstract không đề cập rò rỉ từ trí nhớ của LLM, chi phí hay dự báo cấp cổ phiếu.
 
 ### [Advanced investing with deep learning for risk-aligned portfolio optimization](https://doi.org/10.1371/journal.pone.0330547)
 

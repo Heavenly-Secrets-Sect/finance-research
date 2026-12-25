@@ -678,5 +678,22 @@
     "finding": "Gamification kiểu hedonic làm khối lượng giao dịch tăng 5,17%. Chênh lệch giữa hai loại nền tảng do tự chọn 70%, do gamification 30%.",
     "limitation": "Môi trường thí nghiệm; chưa có đối chứng trên app môi giới Việt Nam.",
     "read_level": "abstract"
+  },
+  {
+    "key": "nguyen-2025-tprr-crash",
+    "title": "Predicting Portfolio Price Crashes in the Vietnamese Stock Market Using Large Language Models and Deep Learning Models with Temporal Relational Reasoning",
+    "authors": "Nguyen et al.",
+    "year": 2025,
+    "venue": "KSE 2025 (17th International Conference on Knowledge and System Engineering)",
+    "type": "conference",
+    "doi": "10.1109/kse68178.2025.11309645",
+    "arxiv": null,
+    "url": "https://doi.org/10.1109/KSE68178.2025.11309645",
+    "subtopic": "VN: dự báo và ML",
+    "method": "Temporal Personalized Relational Reasoning: LLM mở rộng quan hệ, deep learning trích thực thể và cảm xúc, PageRank có suy giảm theo thời gian.",
+    "data": "Tin tài chính Việt Nam từ 1/1 đến 7/4/2025.",
+    "finding": "AUROC 0,781 khi dự báo sụp giá danh mục, so với 0,738 của baseline TRR.",
+    "limitation": "Giai đoạn thử chỉ hơn ba tháng. Abstract không đề cập rò rỉ từ trí nhớ của LLM, chi phí hay dự báo cấp cổ phiếu.",
+    "read_level": "abstract"
   }
 ]
