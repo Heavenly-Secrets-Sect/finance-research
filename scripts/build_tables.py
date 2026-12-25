@@ -13,7 +13,7 @@ def cell(s):
 def link(p):
     if p["doi"]:
         return "https://doi.org/" + p["doi"].replace("(", "%28").replace(")", "%29")
-    return f"https://arxiv.org/abs/{p['arxiv']}" if p["arxiv"] else p["url"]
+    return p["url"]
 
 
 rows, total, unique = [], collections.Counter(), set()

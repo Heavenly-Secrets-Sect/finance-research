@@ -31,7 +31,7 @@ Sinh từ `papers.json` bằng `scripts/build_tables.py`. Không sửa tay.
 - **Kết quả:** GNN có thể xếp hạng giao dịch tốt hơn nhưng làm hỏng hàng đợi tài khoản vốn đã tốt.
 - **Hạn chế:** Nhãn lấy từ giao dịch tổng hợp, không phải hồ sơ đã được xác nhận.
 
-### [Counterfactual Methods for Detecting Unfairness in Anti-Money Laundering Algorithms](https://arxiv.org/abs/2607.05101)
+### [Counterfactual Methods for Detecting Unfairness in Anti-Money Laundering Algorithms](https://proceedings.mlr.press/v350/multerer26a.html)
 
 `multerer-2026-aml-fairness` · Multerer et al. · *European Conference on Algorithmic Fairness 2026 (PMLR 350)* · conference · AML · đã đọc: full-text
 
@@ -67,7 +67,7 @@ Sinh từ `papers.json` bằng `scripts/build_tables.py`. Không sửa tay.
 - **Kết quả:** Cách kiểm tra phân biệt và tìm LDA khác nhau nhiều giữa các tổ chức; thanh tra giám sát là động lực chính.
 - **Hạn chế:** Định tính, bối cảnh luật Mỹ.
 
-### [Statistical Guarantees in the Search for Less Discriminatory Algorithms](https://arxiv.org/abs/2512.23943)
+### [Statistical Guarantees in the Search for Less Discriminatory Algorithms](https://openreview.net/forum?id=n8FKO0DIl8)
 
 `hays-2026-lda-stopping` · Hays et al. · *ICLR 2026* · conference · Fairness và LDA · đã đọc: full-text
 
@@ -121,7 +121,7 @@ Sinh từ `papers.json` bằng `scripts/build_tables.py`. Không sửa tay.
 - **Kết quả:** Accuracy tăng trong khi recall sụp, tạo ảo giác cải thiện. Duyệt thử 2–5% hồ sơ bị từ chối đủ để chẩn đoán mức độ của vòng lặp.
 - **Hạn chế:** Tác giả nêu: giả định phân phối người vay không đổi, chỉ GBDT và RF, chưa đánh giá trên hồ sơ mới đến và chưa xét chênh lệch nhân khẩu.
 
-### [Long-term Fairness with Selective Labels](https://arxiv.org/abs/2605.22291)
+### [Long-term Fairness with Selective Labels](https://proceedings.mlr.press/v306/valdrighi26a.html)
 
 `valdrighi-2026-longterm-fairness` · Valdrighi et al. · *ICML 2026 (PMLR 306)* · conference · Reject inference và selective labels · đã đọc: full-text
 
@@ -130,7 +130,7 @@ Sinh từ `papers.json` bằng `scripts/build_tables.py`. Không sửa tay.
 - **Kết quả:** Cách làm ngây thơ không bảo đảm fairness; thuật toán đề xuất gần bằng tác tử biết hết nhãn.
 - **Hạn chế:** Tác giả nêu: giả định động lực nhóm dừng và cần overlap giữa hồ sơ được duyệt và bị từ chối; chưa có bản offline.
 
-### [Performative Prediction with Selective Labels](https://arxiv.org/abs/2610.08272)
+### [Performative Prediction with Selective Labels](https://openreview.net/forum?id=4KuDZUSGv3)
 
 `valdrighi-2026-performative` · Valdrighi et al. · *NeurIPS 2026* · conference · Reject inference và selective labels · đã đọc: abstract
 
@@ -157,7 +157,7 @@ Sinh từ `papers.json` bằng `scripts/build_tables.py`. Không sửa tay.
 - **Kết quả:** Mô hình đề xuất tốt hơn survival cổ điển, cây thích ứng drift và gradient boosting về cả discrimination lẫn calibration.
 - **Hạn chế:** Drift là mô phỏng; abstract không nhắc tới tabular foundation model.
 
-### [Beyond IID: How General Are Tabular Foundation Models, Really?](https://arxiv.org/abs/2606.30410)
+### [Beyond IID: How General Are Tabular Foundation Models, Really?](https://openreview.net/forum?id=Mk0ohjszwO)
 
 `purucker-2026-beyondarena` · Purucker et al. · *NeurIPS 2026 (Evaluations and Datasets Track)* · conference · Tabular foundation model và drift · đã đọc: full-text
 

@@ -132,7 +132,7 @@ Sinh từ `papers.json` bằng `scripts/build_tables.py`. Không sửa tay.
 - **Kết quả:** LLM dồn hơn 93% vào cổ phiếu Mỹ so với 59% của chuẩn, và hơn 51% vào quỹ chủ động hoặc cổ phiếu lẻ. Debiasing chỉ giảm một phần.
 - **Hạn chế:** Chỉ tiếng Anh và sản phẩm toàn cầu; mô hình chính đã cũ.
 
-### [FinStat2SQL: A Text2SQL Pipeline for Financial Statement Analysis](https://arxiv.org/abs/2506.23273)
+### [FinStat2SQL: A Text2SQL Pipeline for Financial Statement Analysis](https://aclanthology.org/2025.inlg-main.27/)
 
 `nguyen-2025-finstat2sql` · Nguyen et al. · *INLG 2025 (Proceedings of the 18th International Natural Language Generation Conference)* · conference · VN: NLP tài chính · đã đọc: full-text
 
